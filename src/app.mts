@@ -1,4 +1,5 @@
 import { type Context, Hono } from 'hono';
+import { createGebaeck } from './gebaeck/create-gebaeck.mts';
 import { findGebaeckById } from './gebaeck/find-by-id.mts';
 
 export const app = new Hono();
@@ -35,6 +36,8 @@ app.get('/gebaeck/:id', async (c) => {
   header('ETag', etag);
   return json(gebaeck);
 });
+
+app.post('/gebaeck', createGebaeck);
 
 app.get('/', hello);
 app.get('/hello', hello);
