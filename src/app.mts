@@ -3,6 +3,7 @@ import { createProblemDetails, notFound } from './problem-details.mts';
 import { patchGebaeck, replaceGebaeck } from './gebaeck/change-gebaeck.mts';
 import { createGebaeck } from './gebaeck/create-gebaeck.mts';
 import { findGebaeckById } from './gebaeck/find-by-id.mts';
+import { rolesRequired } from './security/roles-required.mts';
 
 export const app = new Hono();
 
@@ -39,7 +40,7 @@ app.get('/gebaeck/:id', async (c) => {
   return json(gebaeck);
 });
 
-app.post('/gebaeck', createGebaeck);
+app.post('/gebaeck', rolesRequired('user'), createGebaeck);
 app.put('/gebaeck/:id', replaceGebaeck);
 app.patch('/gebaeck/:id', patchGebaeck);
 

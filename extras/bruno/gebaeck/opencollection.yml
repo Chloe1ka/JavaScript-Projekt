@@ -18,5 +18,7 @@ request:
   variables:
     - name: baseUrl
       value: https://localhost:3000
+    - name: oidcTokenUrl
+      value: http://localhost:8880/realms/javascript/protocol/openid-connect/token
 bundled: false
 extensions: {}
