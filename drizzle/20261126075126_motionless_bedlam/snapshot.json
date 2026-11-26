@@ -1,0 +1,424 @@
+{
+  "type": "base",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "f70130a8-cdb7-4696-8a20-e99e5e0275cc",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_schema",
+      "statementTarget": [
+        "schema",
+        "gebaeck"
+      ],
+      "writes": [
+        "s|sch|gebaeck",
+        "n|sch|gebaeck",
+        "e|sch|gebaeck"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "gebaeck",
+        "gebaeck"
+      ],
+      "writes": [
+        "s|tbl|gebaeck.gebaeck",
+        "n|tbl|gebaeck.gebaeck",
+        "e|tbl|gebaeck.gebaeck",
+        "n|rel|gebaeck.gebaeck",
+        "n|type|gebaeck.gebaeck",
+        "n|rel|gebaeck.gebaeck_pkey"
+      ],
+      "reads": [
+        "n|sch|gebaeck"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "gebaeck",
+        "gebaeck_name"
+      ],
+      "writes": [
+        "s|tbl|gebaeck.gebaeck_name",
+        "n|tbl|gebaeck.gebaeck_name",
+        "e|tbl|gebaeck.gebaeck_name",
+        "n|rel|gebaeck.gebaeck_name",
+        "n|type|gebaeck.gebaeck_name",
+        "n|rel|gebaeck.gebaeck_name_pkey",
+        "n|rel|gebaeck.gebaeck_name_gebaeck_id_key"
+      ],
+      "reads": [
+        "n|sch|gebaeck"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "gebaeck",
+        "zutat"
+      ],
+      "writes": [
+        "s|tbl|gebaeck.zutat",
+        "n|tbl|gebaeck.zutat",
+        "e|tbl|gebaeck.zutat",
+        "n|rel|gebaeck.zutat",
+        "n|type|gebaeck.zutat",
+        "n|rel|gebaeck.zutat_pkey"
+      ],
+      "reads": [
+        "n|sch|gebaeck"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "gebaeck",
+        "zutat",
+        "zutat_gebaeck_id_idx"
+      ],
+      "writes": [
+        "s|idx|gebaeck.zutat_gebaeck_id_idx",
+        "n|idx|gebaeck.zutat_gebaeck_id_idx",
+        "e|idx|gebaeck.zutat_gebaeck_id_idx",
+        "n|rel|gebaeck.zutat_gebaeck_id_idx"
+      ],
+      "reads": [
+        "n|tbl|gebaeck.zutat",
+        "n|sch|gebaeck",
+        "n|col|gebaeck.zutat.gebaeck_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "gebaeck",
+        "gebaeck_name"
+      ],
+      "writes": [
+        "s|fk|gebaeck.gebaeck_name.gebaeck_name_gebaeck_id_fkey",
+        "n|fk|gebaeck.gebaeck_name.gebaeck_name_gebaeck_id_fkey",
+        "e|fk|gebaeck.gebaeck_name.gebaeck_name_gebaeck_id_fkey",
+        "n|con|gebaeck.gebaeck_name.gebaeck_name_gebaeck_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|gebaeck.gebaeck_name",
+        "n|sch|gebaeck",
+        "n|tbl|gebaeck.gebaeck",
+        "n|sch|gebaeck",
+        "n|col|gebaeck.gebaeck_name.gebaeck_id",
+        "n|col|gebaeck.gebaeck.id",
+        "e|uniqueness|gebaeck.gebaeck.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "gebaeck",
+        "zutat"
+      ],
+      "writes": [
+        "s|fk|gebaeck.zutat.zutat_gebaeck_id_fkey",
+        "n|fk|gebaeck.zutat.zutat_gebaeck_id_fkey",
+        "e|fk|gebaeck.zutat.zutat_gebaeck_id_fkey",
+        "n|con|gebaeck.zutat.zutat_gebaeck_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|gebaeck.zutat",
+        "n|sch|gebaeck",
+        "n|tbl|gebaeck.gebaeck",
+        "n|sch|gebaeck",
+        "n|col|gebaeck.zutat.gebaeck_id",
+        "n|col|gebaeck.gebaeck.id",
+        "e|uniqueness|gebaeck.gebaeck.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "name": "gebaeck",
+      "entityType": "schemas"
+    },
+    {
+      "schema": "gebaeck",
+      "name": "gebaeck",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "gebaeck",
+      "name": "gebaeck_name",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "gebaeck",
+      "name": "zutat",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "gebaeck_id_seq",
+        "increment": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "startWith": "1000",
+        "cycle": false,
+        "cache": 1
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck_name",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "gebaeck_name_id_seq",
+        "increment": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "startWith": "1000",
+        "cycle": false,
+        "cache": 1
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "zutat",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "zutat_id_seq",
+        "increment": "1",
+        "minValue": "1",
+        "maxValue": "2147483647",
+        "startWith": "1000",
+        "cycle": false,
+        "cache": 1
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck_name",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck",
+      "name": "version",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "zutat",
+      "name": "bezeichnung",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck_name",
+      "name": "gebaeck_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck",
+      "name": "erzeugt",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "zutat",
+      "name": "gebaeck_id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck",
+      "name": "aktualisiert",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "zutat",
+      "name": "zutat_gebaeck_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null,
+          "isExpression": false,
+          "value": "gebaeck_id"
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck_name",
+      "name": "gebaeck_name_gebaeck_id_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "gebaeck_id"
+      ],
+      "schemaTo": "gebaeck",
+      "tableTo": "gebaeck",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "zutat",
+      "name": "zutat_gebaeck_id_fkey",
+      "nameExplicit": true,
+      "columns": [
+        "gebaeck_id"
+      ],
+      "schemaTo": "gebaeck",
+      "tableTo": "gebaeck",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck",
+      "name": "gebaeck_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck_name",
+      "name": "gebaeck_name_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "zutat",
+      "name": "zutat_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "schema": "gebaeck",
+      "table": "gebaeck_name",
+      "name": "gebaeck_name_gebaeck_id_key",
+      "nameExplicit": true,
+      "columns": [
+        "gebaeck_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    }
+  ]
+}
