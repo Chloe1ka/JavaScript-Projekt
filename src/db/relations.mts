@@ -1,21 +1,29 @@
-import { defineRelations } from "drizzle-orm";
-import * as schema from "./schema.mts";
+import { gebaeckInGebaeck, gebaeckNameInGebaeck, zutatInGebaeck } from './schema.mts';
+import { defineRelations } from 'drizzle-orm';
 
-export const relations = defineRelations(schema, (r) => ({
-	gebaeckNameInGebaeck: {
-		gebaeckInGebaeck: r.one.gebaeckInGebaeck({
-			from: r.gebaeckNameInGebaeck.gebaeckId,
-			to: r.gebaeckInGebaeck.id
-		}),
-	},
-	gebaeckInGebaeck: {
-		gebaeckNameInGebaecks: r.one.gebaeckNameInGebaeck(),
-		zutatInGebaecks: r.many.zutatInGebaeck(),
-	},
-	zutatInGebaeck: {
-		gebaeckInGebaeck: r.one.gebaeckInGebaeck({
-			from: r.zutatInGebaeck.gebaeckId,
-			to: r.gebaeckInGebaeck.id
-		}),
-	},
-}))
+const schema = {
+  gebaeckInGebaeck,
+  gebaeckNameInGebaeck,
+  zutatInGebaeck,
+};
+
+export const relations = defineRelations(schema, (rel) => {
+  return {
+    gebaeckNameInGebaeck: {
+      gebaeckInGebaeck: rel.one.gebaeckInGebaeck({
+        from: rel.gebaeckNameInGebaeck.gebaeckId,
+        to: rel.gebaeckInGebaeck.id,
+      }),
+    },
+    gebaeckInGebaeck: {
+      gebaeckNameInGebaecks: rel.one.gebaeckNameInGebaeck(),
+      zutatInGebaecks: rel.many.zutatInGebaeck(),
+    },
+    zutatInGebaeck: {
+      gebaeckInGebaeck: rel.one.gebaeckInGebaeck({
+        from: rel.zutatInGebaeck.gebaeckId,
+        to: rel.gebaeckInGebaeck.id,
+      }),
+    },
+  };
+});
