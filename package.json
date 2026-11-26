@@ -8,6 +8,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "start": "node src/index.mts",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
@@ -15,12 +16,15 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
+    "@hono/node-server": "2.1.6",
     "dotenv": "18.0.9",
     "drizzle-orm": "1.0.0-rc.5",
+    "hono": "5.0.0-rc.0",
     "pg": "8.23.1"
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "5.10.0",
+    "@types/node": "26.6.6",
     "@types/pg": "8.23.1",
     "drizzle-kit": "1.0.0-rc.5",
     "oxfmt": "0.77.0",
