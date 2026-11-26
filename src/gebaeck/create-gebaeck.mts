@@ -1,9 +1,8 @@
+import { badRequest, createProblemDetails, unprocessableContent } from '../problem-details.mts';
 import { type Context } from 'hono';
 import { GebaeckNeuSchema } from './gebaeck-validation.mts';
 import { insertGebaeck } from './insert-gebaeck.mts';
 
-const badRequest = 400;
-const unprocessableContent = 422;
 const created = 201;
 
 export const createGebaeck = async (c: Context) => {
@@ -12,13 +11,13 @@ export const createGebaeck = async (c: Context) => {
   try {
     requestBody = await req.json();
   } catch {
-    return c.json({ title: 'Bad Request' }, badRequest);
+    return createProblemDetails(c, badRequest, 'Ungueltiges JSON');
   }
 
   const parsed = GebaeckNeuSchema.safeParse(requestBody);
   if (!parsed.success) {
     const { error } = parsed;
-    return c.json({ title: 'Unprocessable Content', detail: error.issues }, unprocessableContent);
+    return createProblemDetails(c, unprocessableContent, error.issues);
   }
 
   const { name, zutaten } = parsed.data;

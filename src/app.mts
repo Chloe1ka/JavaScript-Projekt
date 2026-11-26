@@ -1,4 +1,5 @@
 import { type Context, Hono } from 'hono';
+import { createProblemDetails, notFound } from './problem-details.mts';
 import { patchGebaeck, replaceGebaeck } from './gebaeck/change-gebaeck.mts';
 import { createGebaeck } from './gebaeck/create-gebaeck.mts';
 import { findGebaeckById } from './gebaeck/find-by-id.mts';
@@ -18,12 +19,12 @@ app.get('/gebaeck/:id', async (c) => {
   const { req } = c;
   const id = Number.parseInt(req.param('id'), radix);
   if (Number.isNaN(id)) {
-    return c.notFound();
+    return createProblemDetails(c, notFound, 'Die ID ist ungueltig');
   }
 
   const gebaeck = await findGebaeckById(id);
   if (gebaeck === undefined) {
-    return c.notFound();
+    return createProblemDetails(c, notFound, 'Gebaeck wurde nicht gefunden');
   }
 
   const { version } = gebaeck;
@@ -44,3 +45,5 @@ app.patch('/gebaeck/:id', patchGebaeck);
 
 app.get('/', hello);
 app.get('/hello', hello);
+
+app.notFound((c) => createProblemDetails(c, notFound, 'Die Ressource wurde nicht gefunden'));
