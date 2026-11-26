@@ -32,7 +32,7 @@ services:
       - kc_data:/opt/keycloak/data
       - kc_tls:/opt/keycloak/tls:ro
     environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: tmp
+      KC_BOOTSTRAP_ADMIN_USERNAME: chloe
       KC_BOOTSTRAP_ADMIN_PASSWORD: p
       KC_HTTPS_CERTIFICATE_FILE: /opt/keycloak/tls/kc_cert
       KC_HTTPS_CERTIFICATE_KEY_FILE: /opt/keycloak/tls/kc_key
