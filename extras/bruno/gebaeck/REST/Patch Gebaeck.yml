@@ -1,0 +1,33 @@
+info:
+  name: Patch Gebaeck
+  type: http
+  seq: 6
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/gebaeck/1000"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: Content-Type
+      value: application/json
+    - name: If-Match
+      value: '"1"'
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Wiener Apfelstrudel"
+      }
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "204"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

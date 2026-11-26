@@ -12,7 +12,7 @@ export const createGebaeck = async (c: Context) => {
   try {
     requestBody = await req.json();
   } catch {
-        return c.json({ title: 'Bad Request' }, badRequest);
+    return c.json({ title: 'Bad Request' }, badRequest);
   }
 
   const parsed = GebaeckNeuSchema.safeParse(requestBody);

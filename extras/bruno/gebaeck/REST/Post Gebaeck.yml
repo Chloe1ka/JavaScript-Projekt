@@ -15,8 +15,8 @@ http:
     type: json
     data: |-
       {
-        "name": "Berliner",
-        "zutaten": ["Mehl", "Zucker"]
+        "name": "Apfelstrudel",
+        "zutaten": ["Aepfel", "Teig"]
       }
 
 runtime:
@@ -30,3 +30,4 @@ settings:
   timeout: 0
   followRedirects: true
   maxRedirects: 5
+  forwardAuthorizationHeader: true

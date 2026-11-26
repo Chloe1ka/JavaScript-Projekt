@@ -1,4 +1,5 @@
 import { type Context, Hono } from 'hono';
+import { patchGebaeck, replaceGebaeck } from './gebaeck/change-gebaeck.mts';
 import { createGebaeck } from './gebaeck/create-gebaeck.mts';
 import { findGebaeckById } from './gebaeck/find-by-id.mts';
 
@@ -38,6 +39,8 @@ app.get('/gebaeck/:id', async (c) => {
 });
 
 app.post('/gebaeck', createGebaeck);
+app.put('/gebaeck/:id', replaceGebaeck);
+app.patch('/gebaeck/:id', patchGebaeck);
 
 app.get('/', hello);
 app.get('/hello', hello);
